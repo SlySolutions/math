@@ -26,7 +26,7 @@ Kies een niveau, kies de soort sommen en kies daarna hoe je ermee aan de slag ga
 
 ## Privacy als uitgangspunt
 
-De pagina doet geen enkel verzoek naar buiten. Lettertypen, tekeningen en geluid zitten in dat ene HTML-bestand (ongeveer 240 KB). De Content-Security-Policy is `default-src 'none'`: de browser zelf houdt tegen dat er iets de pagina verlaat.
+De pagina doet geen enkel verzoek naar buiten. Lettertypen, tekeningen, geluid en het pictogram zitten in dat ene HTML-bestand (ongeveer 260 KB). De Content-Security-Policy is `default-src 'none'`: de browser zelf houdt tegen dat er iets de pagina verlaat.
 
 - Alles staat in de lokale opslag van de browser: instellingen en totalen in `slymath_v1`, de rondes in `slymath_v1_h`. Het thema (`bb_theme`) is gedeeld met de andere Sly-apps.
 - Een link draagt zijn gegevens na het `#`; dat deel stuurt een browser nooit naar een server. De pagina haalt het na het openen meteen uit de adresbalk.
@@ -40,16 +40,19 @@ Eén regel per som, met de ronde ervoor: datum, tijd, speler, ronde, vorm, somme
 
 ## Zelf draaien
 
-De hele pagina is [`site/math/index.html`](site/math/index.html). Sla dat ene bestand op en open het in een browser, of zet het op een webserver. Meer is er niet nodig: `og-image.png` is alleen het plaatje voor linkvoorbeelden.
+De hele pagina is [`site/math/index.html`](site/math/index.html). Sla dat ene bestand op en open het in een browser, of zet het op een webserver. Meer is er niet nodig: het pictogram voor het tabblad en voor een snelkoppeling op een telefoon zit in het bestand, en `og-image.png` is alleen het plaatje voor linkvoorbeelden.
 
 ## Bouwen
 
 ```
+python3 src/make_icon.py
 python3 src/make_og.py
 python3 src/build.py
 ```
 
-`make_og.py` schrijft de deelafbeelding `site/math/og-image.png` (heeft Pillow nodig). Het adres in de afbeelding en de map waarin hij komt volgen de canonical-link in `src/app_template.html`. `build.py` leest `src/app_template.html` en `src/app.js`, zet de lettertypen en het logo erin, berekent de CSP-hashes en schrijft `site/math/index.html` en het uploadpakket `site/math-upload.zip`.
+`make_og.py` schrijft de deelafbeelding `site/math/og-image.png` (heeft Pillow nodig). Het adres in de afbeelding en de map waarin hij komt volgen de canonical-link in `src/app_template.html`. `build.py` leest `src/app_template.html` en `src/app.js`, zet de lettertypen, het logo en het pictogram erin, berekent de CSP-hashes en schrijft `site/math/index.html` en het uploadpakket `site/math-upload.zip`.
+
+`make_icon.py` schrijft het pictogram (heeft Pillow nodig): de vos uit de app vóór een plus en een min. `src/icon-touch.png` is 180 bij 180 en een volledig vierkant, voor een snelkoppeling op een telefoon; `src/icon-tab.png` is 64 bij 64 met ronde hoeken, voor het tabblad. De build zet beide als data-URL in de pagina: geen pictogrambestand op de server, geen manifest en geen service worker. Alleen opnieuw draaien als de tekening verandert, en dan vóór `build.py`.
 
 ## Adres en plaatsen
 
@@ -63,7 +66,8 @@ Op een andere server in één keer: zet `site/math-upload.zip` in de webmap, kie
 
 - `src/app_template.html`: pagina, opmaak, ontwerpwaarden.
 - `src/app.js`: teksten (NL en EN), de sommen per niveau, de oefenvormen, de spellen, voortgang, links en CSV.
-- `src/build.py`, `src/make_og.py`: bouwen en deelafbeelding.
+- `src/build.py`, `src/make_og.py`, `src/make_icon.py`: bouwen, deelafbeelding en pictogram.
+- `src/icon-tab.png`, `src/icon-touch.png`: het pictogram zoals `make_icon.py` het schreef; de build leest deze twee.
 - `site/math/`: de gebouwde pagina en de deelafbeelding, zoals ze op de server staan.
 - `docs/BESLISSINGEN.md`: keuzes, redenen en afgewezen alternatieven.
 

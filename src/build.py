@@ -5,6 +5,9 @@ Assembles ../site/math/index.html from app_template.html and app.js. Fonts and t
 the page is one self-contained file. The Content-Security-Policy meta tag gets a sha256 hash per inline
 script and allows no connections at all, so the browser enforces "nothing leaves this page".
 
+The icon (icon-tab.png for the browser tab, icon-touch.png for a shortcut on a phone, both made by make_icon.py) is
+inlined as a data URL as well: no extra file on the server, no request, and it travels along when the page is saved.
+
 The folder is called math because the page lives at https://slysolutions.nl/math/.
 
 Also writes ../site/math-upload.zip (the folder math/ with everything in it), so one upload plus
@@ -15,6 +18,7 @@ S = lambda p: open(os.path.join(H, p), encoding='utf-8').read()
 B = lambda p: base64.b64encode(open(os.path.join(H, p), 'rb').read()).decode()
 ASSETS = {
     '{{FONT_MANROPE}}': B('fonts/manrope.woff2'), '{{FONT_MONO400}}': B('fonts/spacemono400.woff2'), '{{FONT_MONO700}}': B('fonts/spacemono700.woff2'),
+    '{{ICON_TAB}}': B('icon-tab.png'), '{{ICON_TOUCH}}': B('icon-touch.png'),
     '{{BRAND_SVG_SMALL}}': S('brand.svg').replace('class="icon o"', ''),
     '{{APP_JS}}': S('app.js'),
 }

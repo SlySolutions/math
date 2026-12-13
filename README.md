@@ -26,7 +26,7 @@ Pick a level, pick the kind of sums, then pick how to work on them: calmly with 
 
 ## Privacy by design
 
-The page makes no requests at all. Fonts, drawings and sounds are inside the one HTML file (about 240 KB). The Content Security Policy is `default-src 'none'`, so the browser itself stops anything from leaving the page.
+The page makes no requests at all. Fonts, drawings, sounds and the icon are inside the one HTML file (about 260 KB). The Content Security Policy is `default-src 'none'`, so the browser itself stops anything from leaving the page.
 
 - Everything is kept in the local storage of the browser: settings and totals in `slymath_v1`, the rounds in `slymath_v1_h`. The theme (`bb_theme`) is shared with the other Sly apps.
 - A link carries its data after the `#`; a browser never sends that part to a server. The page removes it from the address bar right after opening.
@@ -40,7 +40,7 @@ One line per sum, with its round in front: date, time, player, round, form, sums
 
 ## Run it yourself
 
-The whole page is [`site/math/index.html`](site/math/index.html). Save that one file and open it in a browser, or put it on any web server. It needs nothing else: `og-image.png` is only the picture for link previews.
+The whole page is [`site/math/index.html`](site/math/index.html). Save that one file and open it in a browser, or put it on any web server. It needs nothing else: the icon for the browser tab and for a shortcut on a phone is inside the file, and `og-image.png` is only the picture for link previews.
 
 ## Build from source
 
@@ -48,13 +48,19 @@ The whole page is [`site/math/index.html`](site/math/index.html). Save that one 
 python3 src/build.py
 ```
 
-Reads `src/app_template.html` and `src/app.js`, inlines the fonts and the logo, computes the CSP hashes and writes `site/math/index.html`. It also writes `site/math-upload.zip`.
+Reads `src/app_template.html` and `src/app.js`, inlines the fonts, the logo and the icon, computes the CSP hashes and writes `site/math/index.html`. It also writes `site/math-upload.zip`.
 
 ```bash
 python3 src/make_og.py
 ```
 
 Writes the share image `site/math/og-image.png` (needs Pillow). The address in the picture and the folder it is written to follow the canonical link in `src/app_template.html`. Run it before `build.py` so the zip holds the new image.
+
+```bash
+python3 src/make_icon.py
+```
+
+Writes the icon (needs Pillow): the fox of the app in front of a plus and a minus sign. `src/icon-touch.png` is 180 x 180 and a full square, for a shortcut on a phone; `src/icon-tab.png` is 64 x 64 with round corners, for the browser tab. The build puts both in the page as data URLs, so there is no icon file on the server, no manifest and no service worker. Run it only when the drawing changes, and before `build.py`.
 
 ## Address and deploy
 
@@ -68,7 +74,8 @@ On another server in one go: put `site/math-upload.zip` in the web folder, choos
 
 - `src/app_template.html`: page, styles, design tokens.
 - `src/app.js`: texts (NL and EN), sum generators per level, the ways to practise, the games, progress, links and CSV.
-- `src/build.py`, `src/make_og.py`: build and share image.
+- `src/build.py`, `src/make_og.py`, `src/make_icon.py`: build, share image and icon.
+- `src/icon-tab.png`, `src/icon-touch.png`: the icon as `make_icon.py` wrote it; the build reads these two.
 - `site/math/`: the built page and its share image, as they are on the server.
 - `docs/BESLISSINGEN.md`: decisions, reasons and rejected alternatives (Dutch).
 
