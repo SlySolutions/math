@@ -3,7 +3,7 @@
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const root = document.documentElement;
-const LS = 'slymath_v1', VERSION = '1.3.1';
+const LS = 'slymath_v1', VERSION = '1.3.2';
 
 /* ---------- Texts ---------- */
 const T = {
@@ -54,7 +54,7 @@ nl: {
   plTitle: 'Spelers', plAdd: 'Speler erbij', plName: 'Naam (mag leeg blijven)', plN: 'Speler {n}', plDel: 'Verwijder', plCol: 'Andere kleur',
   privTitle: 'Privacy', privText: 'SlyMath doet geen enkel verzoek naar buiten. Niveau, sterren, namen en rondes staan alleen in de opslag van deze browser. Een link of bestand maak je zelf en deel je zelf. Geen account, geen cookies, geen trackers.',
   footA: 'Een <b>Sly Solutions</b>-project · <u>slysolutions.nl</u> ↗ · v' + VERSION,
-  footB: 'Alles draait in je browser · er wordt niets verstuurd · geen cookies, geen trackers · <a href="https://github.com/SlySolutions/slymath" rel="noopener" target="_blank">broncode op GitHub</a> · <a href="https://github.com/SlySolutions/slymath/issues" rel="noopener" target="_blank">fout of idee melden</a>',
+  footB: 'Alles draait in je browser · er wordt niets verstuurd · geen cookies, geen trackers · <a href="https://github.com/SlySolutions/math" rel="noopener" target="_blank">broncode op GitHub</a> · <a href="https://github.com/SlySolutions/math/issues" rel="noopener" target="_blank">fout of idee melden</a>',
   dShare: 'Kopieer link met je score', dShareNote: 'In de link staan het spel, het niveau, je score en je sommen. Je naam alleen als je die hebt ingevuld.', copied: 'Link gekopieerd',
   histTitle: 'Laatste rondes', hStop: 'gestopt, sommen gemaakt: {n}',
   keepTitle: 'Bewaren en meenemen', keepLink: 'Kopieer link met mijn records', csvDl: 'Download alles als CSV',
@@ -118,7 +118,7 @@ en: {
   plTitle: 'Players', plAdd: 'Add a player', plName: 'Name (may stay empty)', plN: 'Player {n}', plDel: 'Remove', plCol: 'Other colour',
   privTitle: 'Privacy', privText: 'SlyMath makes no requests at all. Level, stars, names and rounds live only in the storage of this browser. A link or a file is made by you and shared by you. No account, no cookies, no trackers.',
   footA: 'A <b>Sly Solutions</b> project · <u>slysolutions.nl</u> ↗ · v' + VERSION,
-  footB: 'Everything runs in your browser · nothing is sent · no cookies, no trackers · <a href="https://github.com/SlySolutions/slymath" rel="noopener" target="_blank">source on GitHub</a> · <a href="https://github.com/SlySolutions/slymath/issues" rel="noopener" target="_blank">report a bug or idea</a>',
+  footB: 'Everything runs in your browser · nothing is sent · no cookies, no trackers · <a href="https://github.com/SlySolutions/math" rel="noopener" target="_blank">source on GitHub</a> · <a href="https://github.com/SlySolutions/math/issues" rel="noopener" target="_blank">report a bug or idea</a>',
   dShare: 'Copy link with your score', dShareNote: 'The link holds the game, the level, your score and your sums. Your name only if you filled it in.', copied: 'Link copied',
   histTitle: 'Latest rounds', hStop: 'stopped, sums done: {n}',
   keepTitle: 'Keep and take along', keepLink: 'Copy link with my records', csvDl: 'Download everything as CSV',
