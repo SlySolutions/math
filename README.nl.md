@@ -1,7 +1,7 @@
 # SlyMath
 
 **Rekenen oefenen en rekenspellen voor kinderen van 4 tot 14, in de browser.**
-Eén HTML-bestand: geen server, geen account, geen cookies, geen statistieken, en geen enkel netwerkverzoek. Nederlands en Engels.
+Eén HTML-bestand dat je als app kunt installeren en dat zonder internet werkt: geen account, geen cookies, geen statistieken, en er wordt niets verstuurd. Nederlands en Engels.
 
 Live: **https://slysolutions.nl/math/** (sinds 13 december 2026). https://slysolutions.nl/slymath/ verwijst door.
 
@@ -23,10 +23,17 @@ Kies een niveau, kies de soort sommen en kies daarna hoe je ermee aan de slag ga
 - Bewaren en meenemen: een link met naam, niveau, sterren, records en tafelkaart van een speler (onder 2000 tekens), en een CSV-bestand met elke ronde en elke som van alle spelers. Het CSV-bestand zet je terug door het op de pagina te slepen of te kiezen. Bij terugzetten blijft van elk getal het hoogste staan en komt een ronde er nooit dubbel in.
 - Rustig beeld: de som en de antwoorden staan altijd op dezelfde plek. Plaatjes en hulp staan onder de balk met de vos. Een lange som wordt kleiner in plaats van over twee regels te breken.
 - Nederlands en Engels (delen is `:` in het Nederlands en `÷` in het Engels, kommagetallen met komma of punt). Thema's: automatisch, licht, donker en nerd, in de stijl van slysolutions.nl.
+- Installeren en offline: op de live pagina biedt de browser aan om SlyMath als app te installeren (Chrome en Edge: Installeren, in het menu of de adresbalk; iPhone en iPad: Deel, dan Zet op beginscherm). Na het eerste bezoek opent de app ook zonder verbinding. De bewaarde kopie staat er meteen en op de achtergrond wordt een nieuwe opgehaald; is die anders, dan verschijnt op het beginscherm de knop "Nieuwe versie laden", nooit tijdens een ronde.
 
 ## Privacy als uitgangspunt
 
-De pagina doet geen enkel verzoek naar buiten. Lettertypen, tekeningen, geluid en het pictogram zitten in dat ene HTML-bestand (ongeveer 260 KB). De Content-Security-Policy is `default-src 'none'`: de browser zelf houdt tegen dat er iets de pagina verlaat.
+De pagina verstuurt niets. Lettertypen, tekeningen, geluid en het pictogram voor het tabblad zitten in dat ene HTML-bestand (ongeveer 265 KB). De enige verzoeken zijn die voor de app zelf, op het adres waar hij staat. Voor de live pagina is dat slysolutions.nl/math/, en dit zijn de bestanden die de browser daar ophaalt:
+
+- `index.html`, de pagina. Na het eerste bezoek haalt de service worker hem bij elke start op de achtergrond opnieuw op, om te zien of er een nieuwe versie is.
+- `manifest.webmanifest` en de pictogrammen `icon-192.png`, `icon-512.png` en `icon-maskable-512.png`, die de browser nodig heeft om de app te installeren.
+- `sw.js`, de service worker die een kopie van deze bestanden in de browser bewaart, zodat de app zonder internet werkt.
+
+Zoals bij elke webpagina ziet de server het internetadres en de browser van wie deze bestanden ophaalt. Verder wordt er niets gedeeld: geen niveau, geen namen, geen scores, geen sommen. De Content-Security-Policy is `default-src 'none'`, met alleen `'self'` erbij voor het manifest, de pictogrammen en de service worker: de browser zelf houdt tegen dat de pagina een ander adres bereikt. De service worker behandelt alleen verzoeken naar het eigen adres en bewaart niets van buiten.
 
 - Alles staat in de lokale opslag van de browser: instellingen en totalen in `slymath_v1`, de rondes in `slymath_v1_h`. Het thema (`bb_theme`) is gedeeld met de andere Sly-apps.
 - Een link draagt zijn gegevens na het `#`; dat deel stuurt een browser nooit naar een server. De pagina haalt het na het openen meteen uit de adresbalk.
@@ -40,7 +47,7 @@ Eén regel per som, met de ronde ervoor: datum, tijd, speler, ronde, vorm, somme
 
 ## Zelf draaien
 
-De hele pagina is [`site/math/index.html`](site/math/index.html). Sla dat ene bestand op en open het in een browser, of zet het op een webserver. Meer is er niet nodig: het pictogram voor het tabblad en voor een snelkoppeling op een telefoon zit in het bestand, en `og-image.png` is alleen het plaatje voor linkvoorbeelden.
+De hele pagina is [`site/math/index.html`](site/math/index.html). Sla dat ene bestand op en open het in een browser: meer is er niet nodig. Vanaf schijf geopend registreert het geen service worker en zoekt het niet naar het manifest; het pictogram voor het tabblad zit in het bestand. Wil je het installeerbaar en offline op een eigen server, zet daar dan de hele map `site/math/` neer (installeren vraagt om https). `og-image.png` is alleen het plaatje voor linkvoorbeelden.
 
 ## Bouwen
 
@@ -52,11 +59,11 @@ python3 src/build.py
 
 `make_og.py` schrijft de deelafbeelding `site/math/og-image.png` (heeft Pillow nodig). Het adres in de afbeelding en de map waarin hij komt volgen de canonical-link in `src/app_template.html`. `build.py` leest `src/app_template.html` en `src/app.js`, zet de lettertypen, het logo en het pictogram erin, berekent de CSP-hashes en schrijft `site/math/index.html` en het uploadpakket `site/math-upload.zip`.
 
-`make_icon.py` schrijft het pictogram (heeft Pillow nodig): de vos uit de app vóór een plus en een min. `src/icon-touch.png` is 180 bij 180 en een volledig vierkant, voor een snelkoppeling op een telefoon; `src/icon-tab.png` is 64 bij 64 met ronde hoeken, voor het tabblad. De build zet beide als data-URL in de pagina: geen pictogrambestand op de server, geen manifest en geen service worker. Alleen opnieuw draaien als de tekening verandert, en dan vóór `build.py`.
+`make_icon.py` schrijft het pictogram (heeft Pillow nodig): de vos uit de app vóór een plus en een min. `src/icon-touch.png` (180 bij 180, een volledig vierkant, voor een snelkoppeling op een iPhone) en `src/icon-tab.png` (64 bij 64 met ronde hoeken, voor het tabblad) zet de build als data-URL in de pagina. `site/math/icon-192.png`, `icon-512.png` en `icon-maskable-512.png` zijn losse bestanden naast de pagina, omdat een manifest alleen naar bestanden kan wijzen; bij de maskable blijft de tekening binnen de cirkel van 80 procent die Android eruit mag snijden. Alleen opnieuw draaien als de tekening verandert, en dan vóór `build.py`.
 
 ## Adres en plaatsen
 
-De pagina draait op `/math/`: map `public_html/math/` met `index.html` en `og-image.png`, los geüpload via cPanel File Manager zodat er geen zip op de server achterblijft. Een nieuwe versie: upload `site/math/index.html` naar die map met "Overwrite existing files" aan, en ook `site/math/og-image.png` als de afbeelding veranderd is.
+De pagina draait op `/math/`: map `public_html/math/` met `index.html`, `manifest.webmanifest`, `sw.js`, de drie pictogrammen, `.htaccess` en `og-image.png`, los geüpload via cPanel File Manager zodat er geen zip op de server achterblijft. Een nieuwe versie: upload `site/math/index.html` naar die map met "Overwrite existing files" aan; de andere bestanden alleen als ze veranderd zijn. Meer is er voor het bijwerken niet nodig: de service worker vergelijkt het kenmerk dat de server aan de pagina geeft (ETag of Last-Modified) met zijn bewaarde kopie, dus er hoeft geen versienummer omhoog. De `.htaccess` geeft het manifest het juiste MIME-type en laat browsers `index.html`, het manifest en `sw.js` elke keer bij de server nakijken (`no-cache`).
 
 Het eerste adres was `/slymath/` (13 december 2026). Dat antwoordt nu met een 301 uit een `.htaccess` in die map. Een score-link of bewaar-link blijft op beide adressen werken: het deel na `?` geeft de server door, en het deel na `#` plakt de browser zelf weer achter het nieuwe adres. Spelers, rondes en instellingen (`slymath_v1` en `slymath_v1_h` in de lokale opslag) horen bij het domein en niet bij het pad, dus die staan er op het nieuwe adres nog.
 
@@ -68,12 +75,12 @@ Op een andere server in één keer: zet `site/math-upload.zip` in de webmap, kie
 - `src/app.js`: teksten (NL en EN), de sommen per niveau, de oefenvormen, de spellen, voortgang, links en CSV.
 - `src/build.py`, `src/make_og.py`, `src/make_icon.py`: bouwen, deelafbeelding en pictogram.
 - `src/icon-tab.png`, `src/icon-touch.png`: het pictogram zoals `make_icon.py` het schreef; de build leest deze twee.
-- `site/math/`: de gebouwde pagina en de deelafbeelding, zoals ze op de server staan.
+- `site/math/`: de map zoals hij op de server staat: de gebouwde pagina `index.html`, `manifest.webmanifest`, `sw.js`, de drie pictogrammen voor het manifest, `.htaccess` en de deelafbeelding.
 - `docs/BESLISSINGEN.md`: keuzes, redenen en afgewezen alternatieven.
 
 ## Nog niet gedaan
 
-Installeerbare app (manifest en service worker), extra onderwerpen (klok, geld, breuken, procenten), een werkblad om te printen.
+Extra onderwerpen (klok, geld, breuken, procenten), een werkblad om te printen.
 
 ## Licentie
 
