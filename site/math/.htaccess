@@ -12,4 +12,6 @@ AddType application/manifest+json .webmanifest
   </FilesMatch>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "no-referrer"
+  # This app uses none of these. A browser keeps permissions per site, so one given to another app on this address would count here too: this line switches them off for this folder.
+  Header set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=(), bluetooth=(), serial=(), hid=(), midi=(), display-capture=()"
 </IfModule>

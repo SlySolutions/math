@@ -39,6 +39,7 @@ Zoals bij elke webpagina ziet de server het internetadres en de browser van wie 
 - Een link draagt zijn gegevens na het `#`; dat deel stuurt een browser nooit naar een server. De pagina haalt het na het openen meteen uit de adresbalk.
 - Een link of een CSV-bestand maak je zelf en deel je zelf. Er is geen account en er staat nergens anders iets opgeslagen.
 - Voorlezen van sommen wordt alleen aangeboden als de browser een stem heeft die op het apparaat zelf staat. Zo gaat er geen tekst naar een spraakserver.
+- De app vraagt geen toestemmingen: hij gebruikt geen locatie, camera of microfoon. Een browser bewaart toestemmingen per website, dus een toestemming voor een andere pagina op hetzelfde adres zou ook voor deze app gelden. Daarom stuurt de map op de live site een `Permissions-Policy`-kop mee die locatie, camera, microfoon, betalen, usb, bluetooth, serieel, hid, midi en schermopname voor deze app uitzet.
 - De enige wegen naar buiten zijn de links onderaan de pagina: naar slysolutions.nl en naar deze repository. Ze openen pas als je erop tikt, en de pagina geeft geen verwijzer (referrer) mee.
 
 ## Het CSV-bestand
@@ -63,7 +64,7 @@ python3 src/build.py
 
 ## Adres en plaatsen
 
-De pagina draait op `/math/`: map `public_html/math/` met `index.html`, `manifest.webmanifest`, `sw.js`, de drie pictogrammen, `.htaccess` en `og-image.png`, los geüpload via cPanel File Manager zodat er geen zip op de server achterblijft. Een nieuwe versie: upload `site/math/index.html` naar die map met "Overwrite existing files" aan; de andere bestanden alleen als ze veranderd zijn. Meer is er voor het bijwerken niet nodig: de service worker vergelijkt het kenmerk dat de server aan de pagina geeft (ETag of Last-Modified) met zijn bewaarde kopie, dus er hoeft geen versienummer omhoog. De `.htaccess` geeft het manifest het juiste MIME-type en laat browsers `index.html`, het manifest en `sw.js` elke keer bij de server nakijken (`no-cache`).
+De pagina draait op `/math/`: map `public_html/math/` met `index.html`, `manifest.webmanifest`, `sw.js`, de drie pictogrammen, `.htaccess` en `og-image.png`, los geüpload via cPanel File Manager zodat er geen zip op de server achterblijft. Een nieuwe versie: upload `site/math/index.html` naar die map met "Overwrite existing files" aan; de andere bestanden alleen als ze veranderd zijn. Meer is er voor het bijwerken niet nodig: de service worker vergelijkt het kenmerk dat de server aan de pagina geeft (ETag of Last-Modified) met zijn bewaarde kopie, dus er hoeft geen versienummer omhoog. De `.htaccess` geeft het manifest het juiste MIME-type en laat browsers `index.html`, het manifest en `sw.js` elke keer bij de server nakijken (`no-cache`). Hij stuurt ook de `Permissions-Policy`-kop mee die onder Privacy staat, plus `X-Content-Type-Options: nosniff` en `Referrer-Policy: no-referrer`.
 
 Het eerste adres was `/slymath/` (13 december 2026). Dat antwoordt nu met een 301 uit een `.htaccess` in die map. Een score-link of bewaar-link blijft op beide adressen werken: het deel na `?` geeft de server door, en het deel na `#` plakt de browser zelf weer achter het nieuwe adres. Spelers, rondes en instellingen (`slymath_v1` en `slymath_v1_h` in de lokale opslag) horen bij het domein en niet bij het pad, dus die staan er op het nieuwe adres nog.
 

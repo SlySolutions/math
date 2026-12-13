@@ -39,6 +39,7 @@ As with any web page, the server sees the internet address and the browser of wh
 - A link carries its data after the `#`; a browser never sends that part to a server. The page removes it from the address bar right after opening.
 - A link or a CSV file is made by you and shared by you. There is no account and nothing is stored anywhere else.
 - Reading sums aloud is offered only when the browser has a voice that lives on the device itself, so no text goes to a speech server.
+- The app asks for no permissions: it uses no location, camera or microphone. A browser keeps permissions per site, so one given to another page on the same address would count for this app too. That is why the folder on the live site sends a `Permissions-Policy` header that switches off location, camera, microphone, payment, USB, Bluetooth, serial, HID, MIDI and screen capture for this app.
 - The only ways out of the page are the links in the footer: to slysolutions.nl and to this repository. They open when you tap them, and the page sends no referrer.
 
 ## The CSV file
@@ -71,7 +72,7 @@ Writes the icon (needs Pillow): the fox of the app in front of a plus and a minu
 
 ## Address and deploy
 
-The page runs at `/math/`: folder `public_html/math/` with `index.html`, `manifest.webmanifest`, `sw.js`, the three icons, `.htaccess` and `og-image.png`, uploaded one by one through cPanel File Manager so no zip stays on the server. A new version: upload `site/math/index.html` to that folder with "Overwrite existing files" ticked; the other files only when they changed. Nothing else is needed for the update: the service worker compares the server's stamp of the page (ETag or Last-Modified) with its saved copy, so there is no version number to raise. The `.htaccess` gives the manifest its MIME type and tells browsers to check `index.html`, the manifest and `sw.js` with the server every time (`no-cache`).
+The page runs at `/math/`: folder `public_html/math/` with `index.html`, `manifest.webmanifest`, `sw.js`, the three icons, `.htaccess` and `og-image.png`, uploaded one by one through cPanel File Manager so no zip stays on the server. A new version: upload `site/math/index.html` to that folder with "Overwrite existing files" ticked; the other files only when they changed. Nothing else is needed for the update: the service worker compares the server's stamp of the page (ETag or Last-Modified) with its saved copy, so there is no version number to raise. The `.htaccess` gives the manifest its MIME type and tells browsers to check `index.html`, the manifest and `sw.js` with the server every time (`no-cache`). It also sends the `Permissions-Policy` header described under Privacy, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`.
 
 The first address was `/slymath/` (13 December 2026). It now answers with a 301 from a `.htaccess` in that folder. A score link or save link keeps working on both addresses: the server passes on the part after `?`, and the browser puts the part after `#` back behind the new address. Players, rounds and settings (`slymath_v1` and `slymath_v1_h` in local storage) belong to the domain, not to the path, so they are still there at the new address.
 
