@@ -11,8 +11,10 @@
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,{{ICON_TAB}}">
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,{{ICON_TOUCH}}">
 <meta name="apple-mobile-web-app-title" content="SlyMath">
+<link rel="manifest" href="manifest.webmanifest">
 <!--
-  SlyMath: maths practice and maths games for children aged 4 to 14. The page makes no requests at all.
+  SlyMath: maths practice and maths games for children aged 4 to 14. Nothing is sent out: the browser only fetches
+  the page, its manifest, three icons and the service worker from the address where the page is hosted.
   A Sly Solutions project · https://slysolutions.nl
   Live page     https://slysolutions.nl/math/
   Source, issues and ideas: https://github.com/SlySolutions/math
@@ -425,6 +427,10 @@ footer span a{text-decoration-color:var(--accent);text-underline-offset:3px}
 .legend .n{background:var(--bg);border:1px solid var(--line)}
 .share .row{margin-top:14px}
 .res .row+.row{margin-top:10px}
+/* "Load new version": floats at a fixed spot above the page, so nothing moves; on the home screen only, because loading would end a round */
+#updbtn{position:fixed;left:0;right:0;margin-inline:auto;width:max-content;max-width:92vw;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+body:not(.v-home) #updbtn{display:none}
+body.v-home:has(#updbtn) .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:700;z-index:50;max-width:92vw;text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -434,6 +440,8 @@ footer span a{text-decoration-color:var(--accent);text-underline-offset:3px}
   var th = JSON.parse(localStorage.getItem('bb_theme') || '"auto"');
   if (th !== 'auto') document.documentElement.setAttribute('data-theme', th);
 } catch (e) {} })();
+/* Opened from disk there is no manifest next to the file: take the link out, so the browser does not go looking for it. */
+if (!location.protocol.startsWith('http')) { var mf = document.querySelector('link[rel="manifest"]'); if (mf) mf.remove(); }
 </script>
 </head>
 <body class="v-home">
@@ -540,7 +548,7 @@ footer span a{text-decoration-color:var(--accent);text-underline-offset:3px}
     </details>
 
     <section class="card nerdonly">
-      <div class="head"><h2>session.log</h2><span class="eyebrow">net: 0 requests</span></div>
+      <div class="head"><h2>session.log</h2><span class="eyebrow">net: own address only</span></div>
       <pre class="term" id="term"></pre>
     </section>
   </main>
@@ -598,5 +606,6 @@ footer span a{text-decoration-color:var(--accent);text-underline-offset:3px}
 <script>
 {{APP_JS}}
 </script>
+<script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* SlyMath user interface. A Sly Solutions project (https://slysolutions.nl). No network requests, ever. */
+/* SlyMath user interface. A Sly Solutions project (https://slysolutions.nl). Nothing is sent out; the only requests are for the app itself, at its own address. */
 (function () {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -47,12 +47,12 @@ nl: {
   progTitle: 'Voortgang', pStars: 'sterren', pRounds: 'rondes', pFirst: 'in één keer goed', pOps: 'Per soort som', pTable: 'Tafelkaart',
   pTableNote: 'Elke keersom tot 10 × 10. De kleur laat zien hoe vaak hij in één keer goed ging, ook bij delen.',
   lgG: 'gaat goed', lgY: 'gaat redelijk', lgR: 'nog lastig', lgN: 'nog niet gedaan',
-  pHard: 'Deze sommen komen vaker terug', pNone: 'Nog niets. Speel eerst een ronde.', pReset: 'Wis voortgang', sure: 'Zeker?', wiped: 'Voortgang gewist',
+  pHard: 'Deze sommen komen vaker terug', pNone: 'Nog niets. Speel eerst een ronde.', pReset: 'Wis voortgang', sure: 'Zeker?', wiped: 'Voortgang gewist', upd: 'Nieuwe versie laden',
   optTitle: 'Instellingen', oSound: 'Geluid', oRead: 'Sommen voorlezen', oReadNote: 'Alleen met een stem die op dit apparaat zelf staat. Er gaat niets naar buiten.', oLen: 'Sommen per ronde',
   mPick: 'Hoeveel kaarten?', mPickFb: 'Kies hoeveel kaarten je wilt. Het niveau bepaalt alleen de sommen.', nCards: '{n} kaarten', mRec: 'record {n}', mScroll: 'schuiven',
   mScrollNote: 'Schuiven: dit veld past niet in één keer op dit scherm, omdat het scherm te klein is voor zoveel kaarten. Het is bedoeld voor een groot scherm, zoals een computer.', dBestMem: 'Jouw record met {c} kaarten: {n} beurten',
   plTitle: 'Spelers', plAdd: 'Speler erbij', plName: 'Naam (mag leeg blijven)', plN: 'Speler {n}', plDel: 'Verwijder', plCol: 'Andere kleur',
-  privTitle: 'Privacy', privText: 'SlyMath doet geen enkel verzoek naar buiten. Niveau, sterren, namen en rondes staan alleen in de opslag van deze browser. Een link of bestand maak je zelf en deel je zelf. Geen account, geen cookies, geen trackers.',
+  privTitle: 'Privacy', privText: 'SlyMath verstuurt niets en vraagt niets op bij andere sites. De browser haalt alleen de app zelf op van dit adres, zodat hij ook zonder internet werkt. Niveau, sterren, namen en rondes staan alleen in de opslag van deze browser. Een link of bestand maak je zelf en deel je zelf. Geen account, geen cookies, geen trackers.',
   footA: 'Een <b>Sly Solutions</b>-project · <u>slysolutions.nl</u> ↗',
   footB: 'Alles draait in je browser · er wordt niets verstuurd · geen cookies, geen trackers · <a href="https://github.com/SlySolutions/math" rel="noopener" target="_blank">broncode op GitHub</a> · <a href="https://github.com/SlySolutions/math/issues" rel="noopener" target="_blank">fout of idee melden</a>',
   dShare: 'Kopieer link met je score', dShareNote: 'In de link staan het spel, het niveau, je score en je sommen. Je naam alleen als je die hebt ingevuld.', copied: 'Link gekopieerd',
@@ -111,12 +111,12 @@ en: {
   progTitle: 'Progress', pStars: 'stars', pRounds: 'rounds', pFirst: 'right first time', pOps: 'Per kind of sum', pTable: 'Times table map',
   pTableNote: 'Every multiplication up to 10 × 10. The colour shows how often it was right first time, division included.',
   lgG: 'going well', lgY: 'getting there', lgR: 'still hard', lgN: 'not done yet',
-  pHard: 'These sums come back more often', pNone: 'Nothing yet. Play a round first.', pReset: 'Clear progress', sure: 'Sure?', wiped: 'Progress cleared',
+  pHard: 'These sums come back more often', pNone: 'Nothing yet. Play a round first.', pReset: 'Clear progress', sure: 'Sure?', wiped: 'Progress cleared', upd: 'Load new version',
   optTitle: 'Settings', oSound: 'Sound', oRead: 'Read sums aloud', oReadNote: 'Only with a voice that lives on this device. Nothing is sent out.', oLen: 'Sums per round',
   mPick: 'How many cards?', mPickFb: 'Pick how many cards you want. The level only sets the sums.', nCards: '{n} cards', mRec: 'best {n}', mScroll: 'scroll',
   mScrollNote: 'Scroll: this board does not fit on this screen in one go, because the screen is too small for that many cards. It is meant for a large screen, such as a computer.', dBestMem: 'Your record with {c} cards: {n} turns',
   plTitle: 'Players', plAdd: 'Add a player', plName: 'Name (may stay empty)', plN: 'Player {n}', plDel: 'Remove', plCol: 'Other colour',
-  privTitle: 'Privacy', privText: 'SlyMath makes no requests at all. Level, stars, names and rounds live only in the storage of this browser. A link or a file is made by you and shared by you. No account, no cookies, no trackers.',
+  privTitle: 'Privacy', privText: 'SlyMath sends nothing out and asks nothing from other sites. The browser only fetches the app itself from this address, so it also works offline. Level, stars, names and rounds live only in the storage of this browser. A link or a file is made by you and shared by you. No account, no cookies, no trackers.',
   footA: 'A <b>Sly Solutions</b> project · <u>slysolutions.nl</u> ↗',
   footB: 'Everything runs in your browser · nothing is sent · no cookies, no trackers · <a href="https://github.com/SlySolutions/math" rel="noopener" target="_blank">source on GitHub</a> · <a href="https://github.com/SlySolutions/math/issues" rel="noopener" target="_blank">report a bug or idea</a>',
   dShare: 'Copy link with your score', dShareNote: 'The link holds the game, the level, your score and your sums. Your name only if you filled it in.', copied: 'Link copied',
@@ -511,6 +511,12 @@ function sayQ() {
 const LOG = [];
 function log(s) { LOG.push(new Date().toTimeString().slice(0, 8) + ' ' + s); if (LOG.length > 80) LOG.shift(); const e = $('#term'); if (e) { e.textContent = LOG.join('\n'); e.scrollTop = e.scrollHeight; } }
 let toastT = 0;
+/* The service worker shows the saved page at once and fetches a new one in the background; when that one is different, a button offers to load it. */
+try { if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
+  if (!e.data || e.data.type !== 'updated' || $('#updbtn')) return;
+  const b = document.createElement('button'); b.id = 'updbtn'; b.type = 'button'; b.className = 'btn primary'; b.dataset.i18n = 'upd'; b.textContent = t('upd');
+  b.addEventListener('click', () => location.reload()); document.body.appendChild(b); log('sw: new version fetched, button shown');
+}); } catch (e) {}
 function toast(s) { let e = $('.toast'); if (!e) { e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); document.body.appendChild(e); } e.textContent = s; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { e.hidden = true; }, 2600); }
 function sure(b, fn) {
   if (b.dataset.sure) { delete b.dataset.sure; b.textContent = b.dataset.old; fn(); return; }
@@ -1295,6 +1301,6 @@ setTheme(root.getAttribute('data-theme') || 'auto', false);
 $('#bBack').innerHTML = ICON.back; $('#bSay').innerHTML = ICON.say; drawSnd();
 try { speechSynthesis.addEventListener('voiceschanged', findVoice); } catch (e) {}
 applyLang();
-log('SlyMath ready · own code, no libraries'); log('net: 0 requests · CSP default-src \'none\' · storage: localStorage only');
+log('SlyMath ready · own code, no libraries'); log('net: own address only (page, manifest, icons, service worker) · CSP default-src \'none\' · storage: localStorage only');
 window.SlyMathDebug = { S, get G() { return G; }, makeQ, opts, hops, helpFor, start, fmt, readLink, roundLink, saveLink, csvText, readCSV, rebuild, importPlan, takeFile };
 })();
