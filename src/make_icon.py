@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """SlyMath icon: writes icon-touch.png (180x180, full square) and icon-tab.png (64x64, rounded, transparent corners)
-next to this script. build.py inlines both in the page as data URLs, so the icon needs no extra file on the server,
-causes no network request and travels along when the page is saved and opened locally.
+next to this script. build.py inlines both in the page as data URLs, so the browser tab and a shortcut on a phone
+show the icon without an extra request, and the icon travels along when the page is saved and opened locally.
+
+SlyMath is also an installable app, and a manifest can only point to files. So the same drawing is written to
+../site/math/ as well: icon-192.png and icon-512.png (rounded tile) and icon-maskable-512.png (full square, the
+drawing inside the circle of 80 percent that Android may cut out of it).
 
 The drawing: the fox of the app (the shapes of foxInner in app.js, as in make_og.py) in front of a plus and a minus
 sign. The fox is whole and on top; the signs stand beside its chin, the plus in orange against the white cheek, the
@@ -33,15 +37,14 @@ def fox(d, P, q):
         x, y = P(cx, 55)
         d.ellipse([x - 6.5 * q, y - 6.5 * q, x + 6.5 * q, y + 6.5 * q], fill=BG)
 
-def draw(size, rounded):
-    """One icon of size x size pixels. rounded: dark tile with round corners on a transparent ground (browser tab);
-    otherwise a full dark square (phones cut their own shape out of it, so the drawing stays further from the edge)."""
+def draw(size, rounded, k):
+    """One icon of size x size pixels. rounded: dark tile with round corners on a transparent ground; otherwise a
+    full dark square (phones cut their own shape out of it). k: the share of the icon that the drawing takes."""
     n = size * S
     im = Image.new('RGBA', (n, n), (0, 0, 0, 0) if rounded else BG)
     d = ImageDraw.Draw(im)
     if rounded:
         d.rounded_rectangle([0, 0, n - 1, n - 1], radius=n * 0.22, fill=BG)
-    k = 1 if rounded else 0.76
     U = lambda v: ((1 - k) / 2 + v / 16 * k) * n        # a position on the 16 pixel grid, in pixels
     u = n / 16 * k                                      # one grid pixel
     # The signs, behind the fox: plus at the lower left, minus at the lower right, both 6 long and 2 thick.
@@ -59,10 +62,18 @@ def draw(size, rounded):
     im.alpha_composite(layer)
     return im.resize((size, size), Image.LANCZOS)
 
-for name, size, rounded in (('icon-touch.png', 180, False), ('icon-tab.png', 64, True)):
-    im = draw(size, rounded)
+SITE = os.path.join(H, '..', 'site', 'math')
+ICONS = (                                # file, pixels, rounded tile, share of the icon the drawing takes
+    (os.path.join(H, 'icon-touch.png'), 180, False, 0.76),
+    (os.path.join(H, 'icon-tab.png'), 64, True, 1.0),
+    (os.path.join(SITE, 'icon-192.png'), 192, True, 0.90),
+    (os.path.join(SITE, 'icon-512.png'), 512, True, 0.90),
+    # The ear tips are the furthest from the centre: at 0.70 they stay inside the circle of 80 percent.
+    (os.path.join(SITE, 'icon-maskable-512.png'), 512, False, 0.70),
+)
+for out, size, rounded, k in ICONS:
+    im = draw(size, rounded, k)
     if not rounded:
         im = im.convert('RGB')
-    out = os.path.join(H, name)
     im.save(out, optimize=True)
-    print('written', name, os.path.getsize(out), 'bytes')
+    print('written', os.path.relpath(out, os.path.join(H, '..')), os.path.getsize(out), 'bytes')
