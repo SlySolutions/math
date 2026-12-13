@@ -8,6 +8,13 @@
 <title>SlyMath: rekenen oefenen en rekenspellen, zonder dat er iets je browser verlaat</title>
 <meta name="description" content="Rekenen oefenen voor kinderen van 4 tot 14: plus, min, keer en delen in tien niveaus, rustig oefenen of een spel tegen de klok. Maths practice and games for kids. Alles draait in je browser: geen account, geen cookies, geen tracking.">
 <meta name="theme-color" content="#F68712">
+<!--
+  SlyMath: maths practice and maths games for children aged 4 to 14. The page makes no requests at all.
+  A Sly Solutions project · https://slysolutions.nl
+  Live page     https://slysolutions.nl/math/
+  Source, issues and ideas: https://github.com/SlySolutions/slymath
+  License: CC BY-NC-SA 4.0 (name and logo excluded). Fonts: Manrope and Space Mono (SIL Open Font License 1.1).
+-->
 <link rel="canonical" href="https://slysolutions.nl/math/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SlyMath">
@@ -389,6 +396,8 @@ footer{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display
 footer .sly{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
 footer .sly u{text-decoration-color:var(--accent);text-underline-offset:3px}
 footer .sly svg{height:22px;width:26px}
+footer a{color:inherit}
+footer span a{text-decoration-color:var(--accent);text-underline-offset:3px}
 .s3{display:inline-flex;gap:1px;flex:none}.s3 svg{width:16px;height:16px}
 .hist{display:grid;gap:6px}
 .hrow{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:7px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.86rem}
@@ -573,8 +582,8 @@ footer .sly svg{height:22px;width:26px}
   </main>
 
   <footer>
-    <a class="sly" href="https://slysolutions.nl" rel="noopener" target="_blank" title="Sly Solutions">{{BRAND_SVG_SMALL}}<span><span data-i18n-html="footA"></span> · <u>slysolutions.nl</u> ↗</span></a>
-    <span data-i18n="footB"></span>
+    <a class="sly" href="https://slysolutions.nl" rel="noopener" target="_blank" title="Sly Solutions">{{BRAND_SVG_SMALL}}<span data-i18n-html="footA"></span></a>
+    <span data-i18n-html="footB"></span>
   </footer>
 </div>
 
