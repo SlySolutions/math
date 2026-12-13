@@ -77,7 +77,7 @@ CC BY-NC-SA 4.0, zie [LICENSE](LICENSE) en [NOTICE](NOTICE). De naam SlyMath en 
 
 ## Reacties welkom
 
-- **Fout gevonden of iets onduidelijk?** Maak een [issue](../../issues) aan. Het versienummer (onderaan de pagina), het niveau en de soort sommen helpen enorm.
+- **Fout gevonden of iets onduidelijk?** Maak een [issue](../../issues) aan. Het niveau en de soort sommen helpen enorm.
 - **Idee?** Maak ook een issue aan, of reageer op een bestaande.
 
 Ideeën die de pagina vrij van netwerkverzoeken houden zijn het makkelijkst over te nemen.

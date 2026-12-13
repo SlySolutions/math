@@ -82,7 +82,7 @@ CC BY-NC-SA 4.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). The name SlyMath a
 
 ## Feedback welcome
 
-- **Bug or something unclear?** Open an [issue](../../issues). The version number (bottom of the page), the level and the kind of sums help a lot.
+- **Bug or something unclear?** Open an [issue](../../issues). The level and the kind of sums help a lot.
 - **Idea?** Open an issue as well, or comment on an existing one.
 
 Ideas that keep the page free of network requests are the easiest to adopt.
