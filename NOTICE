@@ -1,0 +1,7 @@
+SlyMath: Copyright (c) 2026 Sly Solutions (https://slysolutions.nl)
+Licensed under CC BY-NC-SA 4.0, see LICENSE. The name "SlyMath" and the Sly Solutions logo are not covered by that license.
+
+Third-party components keep their own licenses:
+- Manrope and Space Mono fonts (SIL Open Font License 1.1), inlined in the build.
+
+Everything else (sums, games, drawings, sounds) is own work. There is no runtime data source: the page makes no requests.
